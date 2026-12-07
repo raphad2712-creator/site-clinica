@@ -225,6 +225,21 @@ body { background-image: radial-gradient(ellipse 65% 500px at 80% 210px, #f0e0cb
 .results-promo figcaption { padding:12px 16px; color:var(--muted); font-size:.82rem; text-align:center; }
 @media(max-width:650px){.results-promo{width:min(440px,100%)}}
 
+
+.contact-side { padding:18px; }
+.contact-form { display:grid; gap:15px; padding:6px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-field { display:grid; gap:6px; }
+.form-field label { color:#fff6ea; font-size:.86rem; font-weight:700; }
+.form-field label span { color:#f0dfce; font-weight:400; }
+.form-field input,.form-field select,.form-field textarea { width:100%; min-height:48px; padding:12px 14px; border:1px solid #ead9c5; border-radius:12px; background:#fffaf3; color:#30251c; font:400 16px/1.4 "DM Sans",system-ui,sans-serif; }
+.form-field textarea { resize:vertical; min-height:94px; }
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus { outline:2px solid #e8bb8c; outline-offset:2px; }
+.contact-form .btn { justify-self:start; border:0; cursor:pointer; }
+.form-status { min-height:1.3em; font-size:.82rem; }
+.contact-side .contact-box { margin-top:12px; padding:18px 6px 4px; border-top:1px solid #f0d5be48; }
+@media(max-width:650px){.contact-side{padding:14px}.form-row{grid-template-columns:1fr}.contact-form .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -299,8 +314,17 @@ body { background-image: radial-gradient(ellipse 65% 500px at 80% 210px, #f0e0cb
     <div class="contact-copy" data-reveal><p class="eyebrow">Contato</p><h2>Agende seu próximo momento de cuidado</h2><p>Converse com a equipe sobre os atendimentos, valores e horários disponíveis.</p>
     <div class="actions"><a class="btn whatsapp" id="contact-whatsapp" data-whatsapp href="#contato" hidden><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Abrir WhatsApp</a></div></div>
     <div class="contact-side" data-reveal>
-
-      <div class="contact-box"><h3>Fale com a clínica</h3><p id="contact-description">Por enquanto, os agendamentos são pelo Instagram. Consulte o endereço e os horários diretamente com a equipe antes da visita.</p><a href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer">@julianaalves.clinic_ ↗</a></div>
+      <form class="contact-form" id="appointment-form">
+        <div class="form-row">
+          <div class="form-field"><label for="visitor-name">Seu nome</label><input id="visitor-name" name="name" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required></div>
+          <div class="form-field"><label for="visitor-phone">Seu WhatsApp</label><input id="visitor-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required></div>
+        </div>
+        <div class="form-field"><label for="visitor-service">Qual atendimento deseja conhecer?</label><select id="visitor-service" name="service" required><option value="" selected disabled>Escolha um atendimento</option><option>Avaliação estética</option><option>CriUSculpt</option><option>Limpeza de pele</option><option>Depilação a laser</option><option>Outro atendimento</option></select></div>
+        <div class="form-field"><label for="visitor-message">Mensagem <span>(opcional)</span></label><textarea id="visitor-message" name="message" rows="3" placeholder="Escreva sua dúvida ou preferência de horário"></textarea></div>
+        <button class="btn whatsapp" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Continuar pelo WhatsApp</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-box"><h3>Prefere o Instagram?</h3><p>Acompanhe novidades e fale com a clínica por lá também.</p><a href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer">@julianaalves.clinic_ ↗</a></div>
     </div>
   </div></section>
 </main>
@@ -320,6 +344,30 @@ body { background-image: radial-gradient(ellipse 65% 500px at 80% 210px, #f0e0cb
     document.querySelector("#contact-whatsapp").hidden = false;
     document.querySelector("#contact-description").textContent = "Consulte o endereço e os horários diretamente com a equipe antes da visita.";
   }
+
+  const appointmentForm = document.querySelector("#appointment-form");
+  appointmentForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!appointmentForm.reportValidity()) return;
+    const formData = new FormData(appointmentForm);
+    const name = String(formData.get("name")).trim();
+    const phone = String(formData.get("phone")).trim();
+    const service = String(formData.get("service")).trim();
+    const message = String(formData.get("message") || "").trim();
+    const text = [
+      "Olá! Gostaria de falar sobre um atendimento.",
+      "Nome: " + name,
+      "Meu WhatsApp: " + phone,
+      "Atendimento: " + service,
+      message ? "Mensagem: " + message : ""
+    ].filter(Boolean).join("\n");
+    if (!/^55\d{10,11}$/.test(whatsappNumber)) {
+      document.querySelector("#form-status").textContent = "O WhatsApp da clínica não está disponível no momento.";
+      return;
+    }
+    window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    document.querySelector("#form-status").textContent = "O WhatsApp abriu com seus dados preenchidos. É só enviar a mensagem.";
+  });
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
