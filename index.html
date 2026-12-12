@@ -56,18 +56,6 @@
     </svg>
   </section>
 
-  <section class="wrap video-feature" id="clinica-em-video" aria-labelledby="video-feature-title" data-reveal>
-    <div class="video-feature-copy">
-      <h2 id="video-feature-title">Por dentro da clínica</h2>
-      <p>Veja o espaço onde Juliana recebe você e conheça os atendimentos apresentados por ela.</p>
-      <div class="actions">
-        <a class="btn video-feature-action" href="assets/videos/atendimentos-da-clinica.mp4" data-video data-title="Por dentro da clínica"><span class="play-mark" aria-hidden="true"></span> Assistir ao vídeo <span class="duration">0:20</span></a>
-        <a class="text-link" href="#cuidados">Explorar atendimentos <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <img class="video-feature-image" src="assets/videos/capa-atendimentos.webp" alt="Juliana Alves apresentando a clínica na recepção" width="425" height="756" loading="lazy" decoding="async">
-  </section>
-
   <section class="wrap section" id="cuidados">
     <div class="sectionhead" data-reveal>
       <h2>Atendimentos</h2>
@@ -86,16 +74,15 @@
             <span class="zoom-icon" aria-hidden="true">+</span>
           </a>
           <figcaption>Equipamento Ácrus</figcaption>
+          <a class="video-launch" href="assets/videos/depilacao-a-laser.mp4" data-video data-poster="assets/videos/capa-laser.webp" data-title="Juliana explica a depilação a laser">
+            <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
+            <span><strong>Veja como funciona</strong><small>Depilação a laser · 0:45</small></span>
+          </a>
         </figure>
         <div class="service-copy">
           <h3>Depilação a laser</h3>
           <p>Na clínica, a depilação a laser é feita com o equipamento Ácrus. Na avaliação, Juliana conversa com você sobre as áreas que deseja tratar, seu tipo de pele e os cuidados antes da primeira sessão.</p>
           <a class="text-link" data-whatsapp data-message="Olá! Gostaria de saber mais sobre a depilação a laser com Ácrus." href="https://wa.me/5517997090444">Falar sobre depilação <svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg></a>
-          <a class="video-teaser" href="assets/videos/depilacao-a-laser.mp4" data-video data-title="Juliana explica a depilação a laser">
-            <img src="assets/videos/capa-laser.webp" alt="" width="360" height="646" loading="lazy" decoding="async">
-            <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
-            <span><strong>Juliana explica a depilação a laser</strong><small>Assistir ao vídeo · 0:45</small></span>
-          </a>
         </div>
       </article>
       <article class="service-feature reverse" id="criolipolise" data-reveal>
@@ -172,18 +159,29 @@
   </section>
 
   <section class="section wrap" id="sobre">
-    <div class="about-grid">
-      <figure class="about-portrait" data-reveal>
-        <img src="assets/sobre-juliana.webp" alt="Juliana Alves sentada no sofá rosé da recepção" width="1065" height="1420" loading="lazy" decoding="async">
+    <div class="about-grid" id="clinica-em-video">
+      <figure class="consultorio-photo" data-reveal>
+        <a class="photo-zoom" href="assets/criolipolise-criusculpt.webp" data-photo aria-label="Ampliar foto do consultório">
+          <img src="assets/criolipolise-criusculpt.webp" alt="Consultório da Juliana Alves, com a sala de atendimento e os equipamentos da clínica" width="799" height="1420" loading="lazy" decoding="async">
+          <span class="zoom-icon" aria-hidden="true">+</span>
+        </a>
+        <figcaption>Consultório em Santa Fé do Sul</figcaption>
+        <a class="video-launch" href="assets/videos/atendimentos-da-clinica.mp4" data-video data-poster="assets/videos/capa-atendimentos.webp" data-title="Por dentro da clínica">
+          <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
+          <span><strong>Por dentro da clínica</strong><small>Assistir ao vídeo · 0:20</small></span>
+        </a>
       </figure>
       <div class="about-copy" data-reveal>
         <p class="eyebrow">Sobre a clínica</p>
-        <h2>Conheça a Juliana Alves</h2>
-        <p>Juliana é fisioterapeuta e atende em Santa Fé do Sul. Na primeira conversa, você pode contar o que procura, tirar dúvidas sobre os procedimentos e decidir com tranquilidade.</p>
-        <a class="text-link" href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer">Ver novidades no Instagram <svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+        <h2>Conheça o consultório</h2>
+        <p>É aqui que a fisioterapeuta Juliana Alves recebe você em Santa Fé do Sul. Na primeira conversa, você pode contar o que procura e tirar suas dúvidas sobre os atendimentos.</p>
+        <div class="actions">
+          <a class="btn outline" href="#fotos-da-clinica">Ver fotos do espaço <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg> Instagram</a>
+        </div>
       </div>
     </div>
-    <h3 class="gallery-title" data-reveal>Conheça o espaço</h3>
+    <h3 class="gallery-title" id="fotos-da-clinica" data-reveal>Fotos da clínica</h3>
     <div class="clinic-gallery" aria-label="Galeria da clínica">
       <figure data-reveal>
         <a class="photo-zoom" href="assets/boas-vindas.webp" data-photo aria-label="Ampliar foto — Boas-vindas na clínica">
@@ -206,12 +204,12 @@
         </a>
         <figcaption>Sala de atendimento</figcaption>
       </figure>
-      <figure class="gallery-equipment" data-reveal>
-        <a class="photo-zoom" href="assets/criolipolise-criusculpt.webp" data-photo aria-label="Ampliar foto — Equipamentos da clínica">
-          <img src="assets/criolipolise-criusculpt.webp" alt="Vista ampla da sala com Juliana e os equipamentos da clínica" width="799" height="1420" loading="lazy" decoding="async">
+      <figure class="gallery-juliana" data-reveal>
+        <a class="photo-zoom" href="assets/sobre-juliana.webp" data-photo aria-label="Ampliar retrato de Juliana Alves">
+          <img src="assets/sobre-juliana.webp" alt="Juliana Alves sentada no sofá rosé da recepção" width="1065" height="1420" loading="lazy" decoding="async">
           <span class="zoom-icon" aria-hidden="true">+</span>
         </a>
-        <figcaption>Equipamentos da clínica</figcaption>
+        <figcaption>Juliana Alves</figcaption>
       </figure>
     </div>
   </section>
@@ -378,6 +376,7 @@
         playbackError.hidden = true;
         playbackError.querySelector("a").href = link.href;
         videoTitle.textContent = link.dataset.title;
+        player.poster = link.dataset.poster;
         player.src = link.href;
         videoViewer.showModal();
         player.play().catch(() => {
@@ -395,6 +394,7 @@
     videoViewer.addEventListener("close", () => {
       player.pause();
       player.removeAttribute("src");
+      player.removeAttribute("poster");
       player.load();
     });
   }
