@@ -228,6 +228,7 @@ section[id], article[id] { scroll-margin-top: 116px; }
 .clinic-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .clinic-gallery figure { overflow: hidden; border-radius: 5px; background: var(--porcelain); }
 .clinic-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: center 41%; transition: transform .65s var(--ease); }
+.clinic-gallery figure:first-child img { aspect-ratio: 9 / 16; object-fit: contain; background: var(--porcelain); }
 .clinic-gallery figure:nth-child(2) img { object-position: center 20%; }
 .clinic-gallery .gallery-juliana img { object-position: center 42%; }
 .clinic-gallery figcaption { position: relative; background: var(--porcelain); padding: 8px 12px; font-size: .78rem; color: var(--coffee); }
@@ -298,7 +299,6 @@ section[id], article[id] { scroll-margin-top: 116px; }
   .method-note { grid-template-columns: minmax(0, 155px) minmax(0, 1fr); }
   .cryo-photo { aspect-ratio: 1.05; }
   .clinic-gallery figure:first-child { grid-column: 1 / -1; }
-  .clinic-gallery figure:first-child img { aspect-ratio: 16 / 10; }
   .clinic-gallery figcaption { padding-inline: 5px; font-size: .67rem; overflow-wrap: anywhere; }
   .form-row { grid-template-columns: 1fr; }
   .contact-form .btn { width: 100%; }
