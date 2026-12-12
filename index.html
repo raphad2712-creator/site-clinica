@@ -74,7 +74,7 @@
             <span class="zoom-icon" aria-hidden="true">+</span>
           </a>
           <figcaption>Equipamento Ácrus</figcaption>
-          <a class="video-launch" href="assets/videos/depilacao-a-laser.mp4" data-video data-poster="assets/videos/capa-laser.webp" data-title="Juliana explica a depilação a laser">
+          <a class="video-launch" href="assets/videos/depilacao-a-laser.mp4" data-video data-poster="assets/videos/capa-laser.webp" data-title="Depilação a laser com Ácrus" data-description="Juliana apresenta o equipamento e fala sobre a depilação a laser." data-service="Depilação a laser" data-duration="0:45">
             <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
             <span><strong>Veja como funciona</strong><small>Depilação a laser · 0:45</small></span>
           </a>
@@ -113,7 +113,11 @@
       </article>
       <article class="service-feature" id="faciais-corporais" data-reveal>
         <figure class="service-photo assessment-photo">
-          <img src="assets/avaliacao-estetica.webp" alt="Juliana Alves com um notebook no consultório" width="1200" height="1600" loading="lazy" decoding="async">
+          <a class="photo-zoom" href="assets/sala-de-atendimento.webp" data-photo aria-label="Ampliar foto da sala de procedimentos">
+            <img src="assets/sala-de-atendimento.webp" alt="Juliana Alves na sala de procedimentos, ao lado dos equipamentos da clínica" width="900" height="1600" loading="lazy" decoding="async">
+            <span class="zoom-icon" aria-hidden="true">+</span>
+          </a>
+          <figcaption>Sala de procedimentos</figcaption>
         </figure>
         <div class="service-copy">
           <h3>Cuidados faciais e corporais</h3>
@@ -130,30 +134,36 @@
     </div>
   </section>
 
-  <section class="results section" id="antes-depois">
-    <div class="wrap results-grid">
-      <div data-reveal>
-        <h2>Antes e depois</h2>
-        <p>Registro individual do método CriUSculpt. Os resultados variam de acordo com a avaliação e a resposta de cada pessoa.</p>
-        <a class="btn outline" data-whatsapp data-message="Olá! Gostaria de saber mais sobre o CriUSculpt e agendar uma avaliação." href="https://wa.me/5517997090444"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Agendar avaliação</a>
-      </div>
+  <section class="results section" id="antes-depois" aria-labelledby="results-title">
+    <div class="wrap results-layout">
+      <header class="results-heading" data-reveal>
+        <p class="eyebrow">Método CriUSculpt</p>
+        <h2 id="results-title">Antes e depois</h2>
+      </header>
       <div class="comparison" data-reveal>
-        <div class="compare-pair" id="compare-pair" role="group" aria-label="Comparação do método CriUSculpt">
-        <figure>
-          <img src="assets/criusculpt-antes.webp" alt="Abdômen antes do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
-          <figcaption>Antes</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/criusculpt-depois.webp" alt="Abdômen depois do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
-          <figcaption>Depois</figcaption>
-        </figure>
+        <div class="comparison-toolbar" hidden>
+          <div class="comparison-modes" role="group" aria-label="Modo de comparação">
+            <button type="button" data-compare-mode="pair" aria-pressed="true">Lado a lado</button>
+            <button type="button" data-compare-mode="overlay" aria-pressed="false">Deslizar</button>
+          </div>
         </div>
-        <div class="comparison-controls" hidden>
-          <button class="text-link comparison-toggle" type="button" aria-pressed="false" aria-controls="compare-pair">Sobrepor fotos</button>
-          <label class="comparison-slider" hidden>Arraste para comparar
-            <input type="range" min="0" max="100" value="50" aria-controls="compare-pair">
-          </label>
+        <div class="compare-pair" id="compare-pair" role="group" aria-label="Fotos do método CriUSculpt">
+          <figure>
+            <img src="assets/criusculpt-antes.webp" alt="Abdômen antes do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
+            <figcaption>Antes</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/criusculpt-depois.webp" alt="Abdômen depois do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
+            <figcaption>Depois</figcaption>
+          </figure>
+          <div class="comparison-divider" aria-hidden="true" hidden><span>‹ ›</span></div>
+          <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Área visível da foto de antes" aria-valuetext="50% da foto de antes" hidden>
         </div>
+        <p class="comparison-hint" hidden>Arraste o controle sobre as fotos ou use as setas do teclado.</p>
+      </div>
+      <div class="results-footer" data-reveal>
+        <p>Registro individual. Os resultados variam de acordo com a avaliação e a resposta de cada pessoa.</p>
+        <a class="btn" href="#contato" data-booking="Criolipólise com o método CriUSculpt">Agendar avaliação <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -166,7 +176,7 @@
           <span class="zoom-icon" aria-hidden="true">+</span>
         </a>
         <figcaption>Consultório em Santa Fé do Sul</figcaption>
-        <a class="video-launch" href="assets/videos/atendimentos-da-clinica.mp4" data-video data-poster="assets/videos/capa-atendimentos.webp" data-title="Por dentro da clínica">
+        <a class="video-launch" href="assets/videos/atendimentos-da-clinica.mp4" data-video data-poster="assets/videos/capa-atendimentos.webp" data-title="Por dentro da clínica" data-description="Juliana mostra a recepção e apresenta os atendimentos oferecidos no consultório." data-duration="0:20">
           <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
           <span><strong>Por dentro da clínica</strong><small>Assistir ao vídeo · 0:20</small></span>
         </a>
@@ -197,13 +207,6 @@
         </a>
         <figcaption>Recepção</figcaption>
       </figure>
-      <figure data-reveal>
-        <a class="photo-zoom" href="assets/sala-de-atendimento.webp" data-photo aria-label="Ampliar foto — Sala de atendimento">
-          <img src="assets/sala-de-atendimento.webp" alt="Juliana na sala de atendimento com os equipamentos da clínica" width="900" height="1600" loading="lazy" decoding="async">
-          <span class="zoom-icon" aria-hidden="true">+</span>
-        </a>
-        <figcaption>Sala de atendimento</figcaption>
-      </figure>
       <figure class="gallery-juliana" data-reveal>
         <a class="photo-zoom" href="assets/sobre-juliana.webp" data-photo aria-label="Ampliar retrato de Juliana Alves">
           <img src="assets/sobre-juliana.webp" alt="Juliana Alves sentada no sofá rosé da recepção" width="1200" height="1600" loading="lazy" decoding="async">
@@ -215,7 +218,14 @@
   </section>
   <section class="section contact" id="contato"><div class="wrap contact-grid">
     <div class="contact-copy" data-reveal><h2>Agende sua avaliação</h2><p>Converse com a equipe sobre os atendimentos e horários disponíveis em Santa Fé do Sul.</p>
-    <div class="actions"><a class="btn whatsapp" id="contact-whatsapp" data-whatsapp href="https://wa.me/5517997090444"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Abrir WhatsApp</a></div></div>
+    <div class="actions"><a class="btn whatsapp" id="contact-whatsapp" data-whatsapp href="https://wa.me/5517997090444"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Abrir WhatsApp</a></div>
+    <figure class="appointment-photo">
+      <a class="photo-zoom" href="assets/avaliacao-estetica.webp" data-photo aria-label="Ampliar foto de Juliana no consultório">
+        <img src="assets/avaliacao-estetica.webp" alt="Juliana Alves com um notebook no consultório" width="1200" height="1600" loading="lazy" decoding="async">
+        <span class="zoom-icon" aria-hidden="true">+</span>
+      </a>
+    </figure>
+    </div>
     <div class="contact-side" data-reveal>
       <form class="contact-form" id="appointment-form">
         <div class="form-row">
@@ -249,12 +259,19 @@
   </div>
 </dialog>
 <dialog class="video-viewer" aria-labelledby="video-viewer-title">
-  <div class="video-viewer-header">
-    <h2 id="video-viewer-title"></h2>
-    <form method="dialog"><button type="submit" aria-label="Fechar vídeo">×</button></form>
+  <div class="video-layout">
+    <div class="video-info">
+      <p class="video-duration"></p>
+      <h2 id="video-viewer-title"></h2>
+      <p class="video-description"></p>
+      <a class="btn video-booking" href="#contato" data-booking>Agendar avaliação <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="video-media">
+      <video controls playsinline disablepictureinpicture preload="none" aria-labelledby="video-viewer-title"></video>
+      <p class="video-fallback" hidden>O vídeo não pôde ser reproduzido. <a>Abra o arquivo de vídeo.</a></p>
+    </div>
+    <form method="dialog" class="video-close"><button type="submit" autofocus aria-label="Fechar vídeo">×</button></form>
   </div>
-  <video controls playsinline preload="none" aria-labelledby="video-viewer-title"></video>
-  <p class="video-fallback" hidden>O vídeo não pôde ser reproduzido. <a>Abra o arquivo de vídeo.</a></p>
 </dialog>
 <script>
   const whatsappNumber = "5517997090444";
@@ -293,25 +310,30 @@
   });
   const serviceSelect = appointmentForm.elements.service;
   document.querySelectorAll("[data-booking]").forEach(link => {
-    link.addEventListener("click", () => { serviceSelect.value = link.dataset.booking; });
+    link.addEventListener("click", () => {
+      if (link.dataset.booking) serviceSelect.value = link.dataset.booking;
+    });
   });
 
   const comparison = document.querySelector(".comparison");
-  const comparePair = document.querySelector("#compare-pair");
-  const compareControls = comparison.querySelector(".comparison-controls");
-  const compareToggle = comparison.querySelector(".comparison-toggle");
-  const compareLabel = comparison.querySelector(".comparison-slider");
-  const compareRange = compareLabel.querySelector("input");
-  compareControls.hidden = false;
-  compareToggle.addEventListener("click", () => {
-    const overlay = comparePair.classList.toggle("is-overlay");
-    compareToggle.setAttribute("aria-pressed", overlay);
-    compareToggle.textContent = overlay ? "Ver lado a lado" : "Sobrepor fotos";
-    compareLabel.hidden = !overlay;
+  const comparePair = comparison.querySelector("#compare-pair");
+  const compareModes = [...comparison.querySelectorAll("[data-compare-mode]")];
+  const compareRange = comparison.querySelector(".comparison-range");
+  const compareHint = comparison.querySelector(".comparison-hint");
+  const compareDivider = comparison.querySelector(".comparison-divider");
+
+  comparison.querySelector(".comparison-toolbar").hidden = false;
+  compareModes.forEach(button => {
+    button.addEventListener("click", () => {
+      const overlay = button.dataset.compareMode === "overlay";
+      comparePair.classList.toggle("is-overlay", overlay);
+      compareRange.hidden = compareHint.hidden = compareDivider.hidden = !overlay;
+      compareModes.forEach(mode => mode.setAttribute("aria-pressed", mode === button));
+    });
   });
   compareRange.addEventListener("input", () => {
     comparePair.style.setProperty("--comparison-position", compareRange.value + "%");
-    compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de depois");
+    compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de antes");
   });
 
   const photoViewer = document.querySelector(".photo-viewer");
@@ -366,6 +388,10 @@
   if (typeof videoViewer.showModal === "function") {
     const player = videoViewer.querySelector("video");
     const videoTitle = videoViewer.querySelector("#video-viewer-title");
+    const videoDescription = videoViewer.querySelector(".video-description");
+    const videoDuration = videoViewer.querySelector(".video-duration");
+    const videoBooking = videoViewer.querySelector(".video-booking");
+    videoBooking.addEventListener("click", () => videoViewer.close());
     const playbackError = videoViewer.querySelector(".video-fallback");
 
     document.querySelectorAll("[data-video]").forEach(link => {
@@ -376,6 +402,9 @@
         playbackError.hidden = true;
         playbackError.querySelector("a").href = link.href;
         videoTitle.textContent = link.dataset.title;
+        videoDescription.textContent = link.dataset.description;
+        videoDuration.textContent = "Vídeo · " + link.dataset.duration;
+        videoBooking.dataset.booking = link.dataset.service || "";
         player.poster = link.dataset.poster;
         player.src = link.href;
         videoViewer.showModal();
