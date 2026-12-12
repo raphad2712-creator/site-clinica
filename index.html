@@ -358,6 +358,35 @@
     manualCompare = true;
     setComparePosition(compareRange.value);
   });
+  if (matchMedia("(pointer: coarse)").matches) {
+    let compareTouch = null;
+    comparePair.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      compareTouch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    });
+    comparePair.addEventListener("pointermove", event => {
+      if (compareTouch?.id !== event.pointerId) return;
+      if (!compareTouch.dragging) {
+        const horizontal = Math.abs(event.clientX - compareTouch.x);
+        const vertical = Math.abs(event.clientY - compareTouch.y);
+        if (vertical > 8 && vertical > horizontal) {
+          compareTouch = null;
+          return;
+        }
+        if (horizontal <= 8 || horizontal <= vertical) return;
+        compareTouch.dragging = true;
+        manualCompare = true;
+      }
+      const bounds = comparePair.getBoundingClientRect();
+      const position = 100 * (event.clientX - bounds.left) / bounds.width;
+      setComparePosition(Math.round(Math.max(0, Math.min(100, position))));
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
+      comparePair.addEventListener(type, event => {
+        if (compareTouch?.id === event.pointerId) compareTouch = null;
+      });
+    });
+  }
   window.addEventListener("scroll", scheduleCompareScroll, { passive: true });
   window.addEventListener("resize", scheduleCompareScroll);
   compareMotion.addEventListener("change", updateCompareHint);

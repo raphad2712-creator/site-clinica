@@ -174,33 +174,44 @@ section[id], article[id] { scroll-margin-top: 116px; }
 
 [hidden] { display: none !important; }
 .results { background: radial-gradient(ellipse at 50% 0, var(--blush), var(--porcelain) 72%); }
-.results-layout { max-width: 930px; }
+.wrap.results-layout { width: min(1080px, calc(100% - 48px)); }
 .results-heading { text-align: center; }
 .results-heading h2 { margin-top: 8px; }
-.comparison { margin-top: 25px; padding: clamp(10px, 2.6vw, 28px); border: 1px solid var(--blush); border-radius: 20px; background: var(--off-white); box-shadow: 0 16px 42px #422d1f13; }
+.comparison { margin-top: clamp(18px, 3vw, 34px); padding: 7px; border: 1px solid var(--blush); border-radius: 19px; background: var(--off-white); box-shadow: 0 16px 38px #422d1f1b; }
 .compare-pair {
   display: grid;
   position: relative;
-  max-width: min(690px, 80svh);
-  margin-inline: auto;
-  border-radius: 12px;
+  border-radius: 13px;
   overflow: hidden;
   --comparison-position: 50%;
 }
-.compare-pair figure { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 12px; min-width: 0; }
-.compare-pair img { width: 100%; height: auto; aspect-ratio: 570 / 566; object-fit: contain; }
-.compare-pair figcaption { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 4px 9px; border-radius: 999px; color: var(--off-white); background: var(--espresso); font-size: .72rem; font-weight: 600; pointer-events: none; }
-.compare-pair figure:last-of-type figcaption { left: auto; right: 8px; }
+.compare-pair figure { grid-area: 1 / 1; position: relative; min-width: 0; }
+.compare-pair img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: center 52%; }
+.compare-pair figcaption { position: absolute; z-index: 5; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px; color: var(--off-white); background: var(--espresso); font-size: .74rem; font-weight: 600; pointer-events: none; }
+.compare-pair figure:last-of-type figcaption { left: auto; right: 12px; }
 .compare-pair figure:first-of-type img { position: relative; z-index: 1; clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0); }
 .comparison-divider { position: absolute; z-index: 3; inset-block: 0; left: var(--comparison-position); width: 2px; background: var(--off-white); transform: translateX(-50%); pointer-events: none; }
-.comparison-divider span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--off-white); border-radius: 50%; transform: translate(-50%, -50%); color: var(--off-white); background: var(--espresso); white-space: nowrap; font-size: 1.14rem; }
+.comparison-divider span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--off-white); border-radius: 50%; transform: translate(-50%, -50%); color: var(--off-white); background: var(--espresso); box-shadow: 0 5px 15px #422d1f50; white-space: nowrap; font-size: 1.25rem; }
 .comparison-range { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .comparison-range::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; }
 .comparison-range::-moz-range-thumb { width: 38px; height: 38px; border: 0; }
 .compare-pair:has(.comparison-range:focus-visible) { outline: 2px solid var(--espresso); outline-offset: 4px; }
-.comparison-hint { margin: 14px auto 1px; text-align: center; color: var(--coffee); font-size: .77rem; }
+@media (pointer: coarse) {
+  .compare-pair { touch-action: pan-y; }
+  .comparison-range { pointer-events: none; }
+}
+.comparison-hint { margin: 0; padding: 13px 8px 7px; text-align: center; color: var(--coffee); font-size: .77rem; }
 .results-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 18px; }
 .results-footer p { max-width: 57ch; color: var(--coffee); font-size: .83rem; }
+@media (max-width: 650px) {
+  .wrap.results-layout { width: calc(100% - 24px); }
+  .comparison { padding: 5px; border-radius: 15px; }
+  .compare-pair { border-radius: 10px; }
+  .compare-pair img { aspect-ratio: 4 / 3; }
+  .compare-pair figcaption { top: 8px; left: 8px; }
+  .compare-pair figure:last-of-type figcaption { right: 8px; }
+  .results-footer { padding-inline: 4px; }
+}
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
