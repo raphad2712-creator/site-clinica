@@ -141,12 +141,6 @@
         <h2 id="results-title">Antes e depois</h2>
       </header>
       <div class="comparison" data-reveal>
-        <div class="comparison-toolbar" hidden>
-          <div class="comparison-modes" role="group" aria-label="Modo de comparação">
-            <button type="button" data-compare-mode="pair" aria-pressed="true">Lado a lado</button>
-            <button type="button" data-compare-mode="overlay" aria-pressed="false">Deslizar</button>
-          </div>
-        </div>
         <div class="compare-pair" id="compare-pair" role="group" aria-label="Fotos do método CriUSculpt">
           <figure>
             <img src="assets/criusculpt-antes.webp" alt="Abdômen antes do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
@@ -317,13 +311,11 @@
 
   const comparison = document.querySelector(".comparison");
   const comparePair = comparison.querySelector("#compare-pair");
-  const compareModes = [...comparison.querySelectorAll("[data-compare-mode]")];
   const compareRange = comparison.querySelector(".comparison-range");
   const compareHint = comparison.querySelector(".comparison-hint");
   const compareDivider = comparison.querySelector(".comparison-divider");
   const compareMotion = matchMedia("(prefers-reduced-motion: no-preference)");
   const manualCompareHint = compareHint.textContent;
-  let compareOverlay = false;
   let manualCompare = false;
   let compareFrame = 0;
 
@@ -335,7 +327,7 @@
 
   function syncCompareScroll() {
     compareFrame = 0;
-    if (!compareOverlay || !compareMotion.matches) return;
+    if (!compareMotion.matches) return;
 
     const frame = comparePair.getBoundingClientRect();
     if (frame.bottom <= 0 || frame.top >= innerHeight) manualCompare = false;
@@ -349,18 +341,9 @@
   }
 
   function scheduleCompareScroll() {
-    if (compareOverlay && compareMotion.matches && !compareFrame) {
+    if (compareMotion.matches && !compareFrame) {
       compareFrame = requestAnimationFrame(syncCompareScroll);
     }
-  }
-
-  function setCompareMode(button) {
-    compareOverlay = button.dataset.compareMode === "overlay";
-    manualCompare = false;
-    comparePair.classList.toggle("is-overlay", compareOverlay);
-    compareRange.hidden = compareHint.hidden = compareDivider.hidden = !compareOverlay;
-    compareModes.forEach(mode => mode.setAttribute("aria-pressed", mode === button));
-    scheduleCompareScroll();
   }
 
   function updateCompareHint() {
@@ -370,10 +353,7 @@
     scheduleCompareScroll();
   }
 
-  comparison.querySelector(".comparison-toolbar").hidden = false;
-  compareModes.forEach(button => {
-    button.addEventListener("click", () => setCompareMode(button));
-  });
+  compareRange.hidden = compareHint.hidden = compareDivider.hidden = false;
   compareRange.addEventListener("input", () => {
     manualCompare = true;
     setComparePosition(compareRange.value);
@@ -381,7 +361,6 @@
   window.addEventListener("scroll", scheduleCompareScroll, { passive: true });
   window.addEventListener("resize", scheduleCompareScroll);
   compareMotion.addEventListener("change", updateCompareHint);
-  if (compareMotion.matches) setCompareMode(comparison.querySelector('[data-compare-mode="overlay"]'));
   updateCompareHint();
 
   const photoViewer = document.querySelector(".photo-viewer");
