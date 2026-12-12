@@ -15,7 +15,9 @@
   <symbol id="icon-instagram" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></symbol>
   <symbol id="icon-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.26-.7.26-1.3.18-1.42-.07-.12-.27-.2-.57-.35ZM11.99 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.74.98 1-3.64-.24-.37a9.8 9.8 0 1 1 8.34 4.61Zm8.34-18.14a11.77 11.77 0 0 0-18.5 14.2L.16 24l6.28-1.65A11.79 11.79 0 0 0 12 23.77h.01A11.78 11.78 0 0 0 20.33 3.66Z"/></symbol>
 </svg>
-<header class="wrap nav">
+<a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap nav">
   <a class="brand" href="#inicio"><img src="assets/logo-juliana-alves.png" alt="Juliana Alves · Conceito em Estética" width="884" height="424"></a>
   <nav class="links" aria-label="Menu principal">
     <a href="#cuidados">Atendimentos</a>
@@ -27,9 +29,10 @@
     <a class="social" href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da clínica"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg></a>
     <a class="btn outline" data-whatsapp href="https://wa.me/5517997090444"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Agendar</a>
   </div>
+</div>
 </header>
 <main>
-  <section class="hero" id="inicio">
+  <section class="hero" id="inicio" tabindex="-1">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Estética em Santa Fé do Sul · SP</p>
@@ -55,12 +58,20 @@
   <section class="wrap section" id="cuidados">
     <div class="sectionhead" data-reveal>
       <h2>Atendimentos</h2>
-      <p>O primeiro passo é uma avaliação para entender o que você busca e conversar sobre as opções de cuidado.</p>
+      <p>Escolha um atendimento para ver como funciona e conversar com a clínica.</p>
     </div>
+    <nav class="service-navigation" aria-label="Atalhos de atendimentos" data-reveal>
+      <a href="#depilacao"><span>Depilação a laser<small>Ácrus</small></span><span class="shortcut-arrow" aria-hidden="true">↓</span></a>
+      <a href="#criolipolise"><span>Criolipólise<small>Método CriUSculpt</small></span><span class="shortcut-arrow" aria-hidden="true">↓</span></a>
+      <a href="#faciais-corporais"><span>Faciais e corporais<small>Limpeza de pele, drenagem e mais</small></span><span class="shortcut-arrow" aria-hidden="true">↓</span></a>
+    </nav>
     <div class="services">
       <article class="service-feature" id="depilacao" data-reveal>
         <figure class="service-photo laser-photo">
-          <img src="assets/depilacao-laser-acrus.webp" alt="Juliana Alves ao lado do equipamento de depilação a laser Ácrus" width="799" height="1420" loading="lazy" decoding="async">
+          <a class="photo-zoom" href="assets/depilacao-laser-acrus.webp" data-photo aria-label="Ampliar foto — Equipamento Ácrus">
+            <img src="assets/depilacao-laser-acrus.webp" alt="Juliana Alves ao lado do equipamento de depilação a laser Ácrus" width="799" height="1420" loading="lazy" decoding="async">
+            <span class="zoom-icon" aria-hidden="true">+</span>
+          </a>
           <figcaption>Equipamento Ácrus</figcaption>
         </figure>
         <div class="service-copy">
@@ -71,7 +82,10 @@
       </article>
       <article class="service-feature reverse" id="criolipolise" data-reveal>
         <figure class="service-photo cryo-photo">
-          <img src="assets/criolipolise-criusculpt.webp" alt="Juliana Alves na sala de atendimento, com o aparelho CriUSculpt de criolipólise de placas em primeiro plano" width="799" height="1420" loading="lazy" decoding="async">
+          <a class="photo-zoom" href="assets/criolipolise-criusculpt.webp" data-photo aria-label="Ampliar foto — Equipamento CriUSculpt">
+            <img src="assets/criolipolise-criusculpt.webp" alt="Juliana Alves na sala de atendimento, com o aparelho CriUSculpt de criolipólise de placas em primeiro plano" width="799" height="1420" loading="lazy" decoding="async">
+            <span class="zoom-icon" aria-hidden="true">+</span>
+          </a>
           <figcaption>Equipamento CriUSculpt</figcaption>
         </figure>
         <div class="service-copy">
@@ -81,7 +95,7 @@
           <a class="text-link" data-whatsapp data-message="Olá! Gostaria de saber mais sobre a criolipólise com o método CriUSculpt Juliana Alves." href="https://wa.me/5517997090444">Falar sobre criolipólise <svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg></a>
         </div>
       </article>
-      <article class="service-feature" data-reveal>
+      <article class="service-feature" id="faciais-corporais" data-reveal>
         <figure class="service-photo assessment-photo">
           <img src="assets/avaliacao-estetica.webp" alt="Juliana Alves com um notebook no consultório" width="1065" height="1420" loading="lazy" decoding="async">
         </figure>
@@ -132,18 +146,28 @@
         <a class="text-link" href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer">Ver novidades no Instagram <svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg></a>
       </div>
     </div>
+    <h3 class="gallery-title" data-reveal>Conheça o espaço</h3>
     <div class="clinic-gallery">
       <figure data-reveal>
-        <img src="assets/juliana-na-recepcao.webp" alt="Juliana com uma xícara de café em uma poltrona rosé" width="799" height="1420" loading="lazy" decoding="async">
+        <a class="photo-zoom" href="assets/boas-vindas.webp" data-photo aria-label="Ampliar foto — Boas-vindas na clínica">
+          <img src="assets/boas-vindas.webp" alt="Juliana em pé na recepção, ao lado da frase Aproveite seu momento e relaxe" width="799" height="1420" loading="lazy" decoding="async">
+          <span class="zoom-icon" aria-hidden="true">+</span>
+        </a>
+        <figcaption>Boas-vindas</figcaption>
+      </figure>
+      <figure data-reveal>
+        <a class="photo-zoom" href="assets/juliana-na-recepcao.webp" data-photo aria-label="Ampliar foto — Recepção">
+          <img src="assets/juliana-na-recepcao.webp" alt="Juliana com uma xícara de café em uma poltrona rosé" width="799" height="1420" loading="lazy" decoding="async">
+          <span class="zoom-icon" aria-hidden="true">+</span>
+        </a>
         <figcaption>Recepção</figcaption>
       </figure>
       <figure data-reveal>
-        <img src="assets/sala-de-atendimento.webp" alt="Juliana na sala de atendimento com os equipamentos da clínica" width="799" height="1420" loading="lazy" decoding="async">
+        <a class="photo-zoom" href="assets/sala-de-atendimento.webp" data-photo aria-label="Ampliar foto — Sala de atendimento">
+          <img src="assets/sala-de-atendimento.webp" alt="Juliana na sala de atendimento com os equipamentos da clínica" width="799" height="1420" loading="lazy" decoding="async">
+          <span class="zoom-icon" aria-hidden="true">+</span>
+        </a>
         <figcaption>Sala de atendimento</figcaption>
-      </figure>
-      <figure data-reveal>
-        <img src="assets/boas-vindas.webp" alt="Juliana na entrada da clínica, ao lado da frase Aproveite seu momento e relaxe" width="799" height="1420" loading="lazy" decoding="async">
-        <figcaption>Boas-vindas</figcaption>
       </figure>
     </div>
   </section>
@@ -166,13 +190,29 @@
   </div></section>
 </main>
 <footer class="footer">
+  <section class="wrap brand-resource" id="manual-de-marca" aria-labelledby="manual-title" data-reveal>
+    <img src="assets/capa-manual-de-marca.webp" alt="" width="530" height="332" loading="lazy" decoding="async">
+    <div>
+      <h2 id="manual-title">Manual de marca</h2>
+      <p>Logotipo, cores, tipografia e aplicações da identidade visual de Juliana Alves.</p>
+      <div class="actions">
+        <a class="btn" href="assets/manual-de-marca-juliana-alves.pdf" target="_blank" rel="noopener">Abrir PDF <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="assets/manual-de-marca-juliana-alves.pdf" download>Baixar PDF <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
   <div class="wrap footer-row">
     <a class="brand" href="#inicio"><img src="assets/logo-juliana-alves-negativo.png" alt="Juliana Alves · Conceito em Estética" width="884" height="420" loading="lazy"></a>
     <p>Santa Fé do Sul, SP</p>
+    <a class="footer-manual" href="#manual-de-marca">Manual de marca</a>
     <a class="social" href="https://www.instagram.com/julianaalves.clinic_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da clínica"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg></a>
   </div>
 </footer>
 <a class="whatsapp-float" data-whatsapp href="https://wa.me/5517997090444" aria-label="Falar com a clínica no WhatsApp"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg></a>
+<dialog class="photo-viewer" aria-label="Foto ampliada">
+  <form method="dialog"><button class="viewer-close" type="submit" aria-label="Fechar foto">×</button></form>
+  <img alt="">
+</dialog>
 <script>
   const whatsappNumber = "5517997090444";
   if (/^55\d{10,11}$/.test(whatsappNumber)) {
@@ -208,6 +248,25 @@
     window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     document.querySelector("#form-status").textContent = "O WhatsApp abriu com seus dados preenchidos. É só enviar a mensagem.";
   });
+  const photoViewer = document.querySelector(".photo-viewer");
+  if (typeof photoViewer.showModal === "function") {
+    const viewerImage = photoViewer.querySelector("img");
+    document.querySelectorAll("[data-photo]").forEach(link => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewerImage.alt = link.querySelector("img").alt;
+        viewerImage.src = link.href;
+        photoViewer.showModal();
+      });
+    });
+    photoViewer.addEventListener("click", event => {
+      if (event.target === photoViewer) photoViewer.close();
+    });
+    photoViewer.addEventListener("close", () => viewerImage.removeAttribute("src"));
+  }
+
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
