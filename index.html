@@ -17,6 +17,7 @@
 </svg>
 <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
 <header class="site-header">
+  <div class="page-progress" aria-hidden="true"></div>
 <div class="wrap nav">
   <a class="brand" href="#inicio"><img src="assets/logo-juliana-alves.png" alt="Juliana Alves · Conceito em Estética" width="884" height="424"></a>
   <nav class="links" aria-label="Menu principal">
@@ -40,7 +41,7 @@
         <p>Há 19 anos, a fisioterapeuta Juliana Alves une técnica e acolhimento em atendimentos estéticos planejados para cada pessoa.</p>
         <div class="actions">
           <a class="btn" data-whatsapp href="https://wa.me/5517997090444"><svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg> Agendar avaliação</a>
-          <a class="text-link" href="#cuidados">Conhecer os atendimentos <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#clinica-em-video">Conheça a clínica em vídeo <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="hero-portrait">
@@ -53,6 +54,18 @@
       <path d="M0 37C180 13 261 16 397 38S642 67 826 44 1064 15 1215 35 1362 61 1440 46"/>
       <path d="M0 46C180 22 261 25 397 47S642 76 826 53 1064 24 1215 44 1362 70 1440 55"/>
     </svg>
+  </section>
+
+  <section class="wrap video-feature" id="clinica-em-video" aria-labelledby="video-feature-title" data-reveal>
+    <div class="video-feature-copy">
+      <h2 id="video-feature-title">Por dentro da clínica</h2>
+      <p>Veja o espaço onde Juliana recebe você e conheça os atendimentos apresentados por ela.</p>
+      <div class="actions">
+        <a class="btn video-feature-action" href="assets/videos/atendimentos-da-clinica.mp4" data-video data-title="Por dentro da clínica"><span class="play-mark" aria-hidden="true"></span> Assistir ao vídeo <span class="duration">0:20</span></a>
+        <a class="text-link" href="#cuidados">Explorar atendimentos <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <img class="video-feature-image" src="assets/videos/capa-atendimentos.webp" alt="Juliana Alves apresentando a clínica na recepção" width="425" height="756" loading="lazy" decoding="async">
   </section>
 
   <section class="wrap section" id="cuidados">
@@ -78,6 +91,11 @@
           <h3>Depilação a laser</h3>
           <p>Na clínica, a depilação a laser é feita com o equipamento Ácrus. Na avaliação, Juliana conversa com você sobre as áreas que deseja tratar, seu tipo de pele e os cuidados antes da primeira sessão.</p>
           <a class="text-link" data-whatsapp data-message="Olá! Gostaria de saber mais sobre a depilação a laser com Ácrus." href="https://wa.me/5517997090444">Falar sobre depilação <svg class="icon" aria-hidden="true"><use href="#icon-wa"/></svg></a>
+          <a class="video-teaser" href="assets/videos/depilacao-a-laser.mp4" data-video data-title="Juliana explica a depilação a laser">
+            <img src="assets/videos/capa-laser.webp" alt="" width="360" height="646" loading="lazy" decoding="async">
+            <span class="play-disc" aria-hidden="true"><span class="play-mark"></span></span>
+            <span><strong>Juliana explica a depilação a laser</strong><small>Assistir ao vídeo · 0:45</small></span>
+          </a>
         </div>
       </article>
       <article class="service-feature reverse" id="criolipolise" data-reveal>
@@ -232,6 +250,14 @@
     <button type="button" data-photo-step="1" aria-label="Próxima foto">›</button>
   </div>
 </dialog>
+<dialog class="video-viewer" aria-labelledby="video-viewer-title">
+  <div class="video-viewer-header">
+    <h2 id="video-viewer-title"></h2>
+    <form method="dialog"><button type="submit" aria-label="Fechar vídeo">×</button></form>
+  </div>
+  <video controls playsinline preload="none" aria-labelledby="video-viewer-title"></video>
+  <p class="video-fallback" hidden>O vídeo não pôde ser reproduzido. <a>Abra o arquivo de vídeo.</a></p>
+</dialog>
 <script>
   const whatsappNumber = "5517997090444";
   if (/^55\d{10,11}$/.test(whatsappNumber)) {
@@ -336,6 +362,41 @@
       if (event.target === photoViewer) photoViewer.close();
     });
     photoViewer.addEventListener("close", () => viewerImage.removeAttribute("src"));
+  }
+
+  const videoViewer = document.querySelector(".video-viewer");
+  if (typeof videoViewer.showModal === "function") {
+    const player = videoViewer.querySelector("video");
+    const videoTitle = videoViewer.querySelector("#video-viewer-title");
+    const playbackError = videoViewer.querySelector(".video-fallback");
+
+    document.querySelectorAll("[data-video]").forEach(link => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        playbackError.hidden = true;
+        playbackError.querySelector("a").href = link.href;
+        videoTitle.textContent = link.dataset.title;
+        player.src = link.href;
+        videoViewer.showModal();
+        player.play().catch(() => {
+          playbackError.hidden = !player.error;
+        });
+      });
+    });
+
+    player.addEventListener("error", () => {
+      if (videoViewer.open && player.hasAttribute("src")) playbackError.hidden = false;
+    });
+    videoViewer.addEventListener("click", event => {
+      if (event.target === videoViewer) videoViewer.close();
+    });
+    videoViewer.addEventListener("close", () => {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    });
   }
 
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
