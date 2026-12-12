@@ -321,20 +321,68 @@
   const compareRange = comparison.querySelector(".comparison-range");
   const compareHint = comparison.querySelector(".comparison-hint");
   const compareDivider = comparison.querySelector(".comparison-divider");
+  const compareMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const manualCompareHint = compareHint.textContent;
+  let compareOverlay = false;
+  let manualCompare = false;
+  let compareFrame = 0;
+
+  function setComparePosition(position) {
+    compareRange.value = position;
+    comparePair.style.setProperty("--comparison-position", compareRange.value + "%");
+    compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de antes");
+  }
+
+  function syncCompareScroll() {
+    compareFrame = 0;
+    if (!compareOverlay || !compareMotion.matches) return;
+
+    const frame = comparePair.getBoundingClientRect();
+    if (frame.bottom <= 0 || frame.top >= innerHeight) manualCompare = false;
+    if (manualCompare) return;
+
+    const center = frame.top + frame.height / 2;
+    const progress = Math.max(0, Math.min(1, (.81 * innerHeight - center) / (.46 * innerHeight)));
+    const easedProgress = progress * progress * (3 - 2 * progress);
+    const position = Math.round(92 - 84 * easedProgress);
+    if (Number(compareRange.value) !== position) setComparePosition(position);
+  }
+
+  function scheduleCompareScroll() {
+    if (compareOverlay && compareMotion.matches && !compareFrame) {
+      compareFrame = requestAnimationFrame(syncCompareScroll);
+    }
+  }
+
+  function setCompareMode(button) {
+    compareOverlay = button.dataset.compareMode === "overlay";
+    manualCompare = false;
+    comparePair.classList.toggle("is-overlay", compareOverlay);
+    compareRange.hidden = compareHint.hidden = compareDivider.hidden = !compareOverlay;
+    compareModes.forEach(mode => mode.setAttribute("aria-pressed", mode === button));
+    scheduleCompareScroll();
+  }
+
+  function updateCompareHint() {
+    compareHint.textContent = compareMotion.matches
+      ? "Role a página para revelar o depois ou arraste a divisória."
+      : manualCompareHint;
+    scheduleCompareScroll();
+  }
 
   comparison.querySelector(".comparison-toolbar").hidden = false;
   compareModes.forEach(button => {
-    button.addEventListener("click", () => {
-      const overlay = button.dataset.compareMode === "overlay";
-      comparePair.classList.toggle("is-overlay", overlay);
-      compareRange.hidden = compareHint.hidden = compareDivider.hidden = !overlay;
-      compareModes.forEach(mode => mode.setAttribute("aria-pressed", mode === button));
-    });
+    button.addEventListener("click", () => setCompareMode(button));
   });
   compareRange.addEventListener("input", () => {
-    comparePair.style.setProperty("--comparison-position", compareRange.value + "%");
-    compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de antes");
+    manualCompare = true;
+    setComparePosition(compareRange.value);
   });
+  window.addEventListener("scroll", scheduleCompareScroll, { passive: true });
+  window.addEventListener("resize", scheduleCompareScroll);
+  compareMotion.addEventListener("change", updateCompareHint);
+  if (compareMotion.matches) setCompareMode(comparison.querySelector('[data-compare-mode="overlay"]'));
+  updateCompareHint();
 
   const photoViewer = document.querySelector(".photo-viewer");
   if (typeof photoViewer.showModal === "function") {
