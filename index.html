@@ -8,7 +8,7 @@
   <title>Juliana Alves | Conceito em Estética em Santa Fé do Sul</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261212-comparador-original">
+  <link rel="stylesheet" href="styles.css?v=20261212-comparador-manual">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -136,11 +136,11 @@
 
   <section class="results section" id="antes-depois" aria-labelledby="results-title">
     <div class="wrap results-layout">
-      <header class="results-heading" data-reveal>
+      <header class="results-heading">
         <p class="eyebrow">Método CriUSculpt</p>
         <h2 id="results-title">Antes e depois</h2>
       </header>
-      <div class="comparison" data-reveal>
+      <div class="comparison">
         <div class="compare-pair is-overlay" id="compare-pair" role="group" aria-label="Fotos do método CriUSculpt">
           <figure>
             <img src="assets/criusculpt-antes.webp" alt="Abdômen antes do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
@@ -151,11 +151,11 @@
             <figcaption>Depois</figcaption>
           </figure>
           <div class="comparison-divider" aria-hidden="true" hidden><span>‹ ›</span></div>
-          <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Área visível da foto de antes" aria-valuetext="50% da foto de antes" hidden>
+          <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Área visível da foto de antes" aria-valuetext="50% da foto de antes" aria-describedby="comparison-hint" hidden>
         </div>
-        <p class="comparison-hint" hidden>Arraste o controle sobre as fotos ou use as setas do teclado.</p>
+        <p class="comparison-hint" id="comparison-hint" hidden>Arraste a divisória para comparar. Você também pode usar as setas do teclado.</p>
       </div>
-      <div class="results-footer" data-reveal>
+      <div class="results-footer">
         <p>Registro individual. Os resultados variam de acordo com a avaliação e a resposta de cada pessoa.</p>
         <a class="btn" href="#contato" data-booking="Criolipólise com o método CriUSculpt">Agendar avaliação <span aria-hidden="true">↓</span></a>
       </div>
@@ -314,10 +314,6 @@
   const compareRange = comparison.querySelector(".comparison-range");
   const compareHint = comparison.querySelector(".comparison-hint");
   const compareDivider = comparison.querySelector(".comparison-divider");
-  const compareMotion = matchMedia("(prefers-reduced-motion: no-preference)");
-  const manualCompareHint = compareHint.textContent;
-  let manualCompare = null;
-  let compareFrame = 0;
 
   function setComparePosition(position) {
     compareRange.value = Math.round(Math.max(0, Math.min(100, position)));
@@ -325,47 +321,9 @@
     compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de antes");
   }
 
-  function setManualComparePosition(position) {
-    setComparePosition(position);
-    manualCompare = { y: scrollY, position: Number(compareRange.value) };
-  }
-
-  function syncCompareScroll() {
-    compareFrame = 0;
-    if (!compareMotion.matches) return;
-
-    const frame = comparePair.getBoundingClientRect();
-    if (frame.bottom <= 0 || frame.top >= innerHeight) manualCompare = null;
-    const scrollDistance = .46 * innerHeight;
-    if (manualCompare) {
-      const delta = (scrollY - manualCompare.y) * 84 / scrollDistance;
-      setComparePosition(manualCompare.position - delta);
-      return;
-    }
-
-    const center = frame.top + frame.height / 2;
-    const progress = Math.max(0, Math.min(1, (.81 * innerHeight - center) / scrollDistance));
-    const easedProgress = progress * progress * (3 - 2 * progress);
-    const position = Math.round(92 - 84 * easedProgress);
-    if (Number(compareRange.value) !== position) setComparePosition(position);
-  }
-
-  function scheduleCompareScroll() {
-    if (compareMotion.matches && !compareFrame) {
-      compareFrame = requestAnimationFrame(syncCompareScroll);
-    }
-  }
-
-  function updateCompareHint() {
-    compareHint.textContent = compareMotion.matches
-      ? "Role a página para revelar o depois ou arraste a divisória."
-      : manualCompareHint;
-    scheduleCompareScroll();
-  }
-
   compareRange.hidden = compareHint.hidden = compareDivider.hidden = false;
   compareRange.addEventListener("input", () => {
-    setManualComparePosition(compareRange.value);
+    setComparePosition(compareRange.value);
   });
   if (matchMedia("(pointer: coarse)").matches) {
     let compareTouch = null;
@@ -387,7 +345,7 @@
       }
       const bounds = comparePair.getBoundingClientRect();
       const position = 100 * (event.clientX - bounds.left) / bounds.width;
-      setManualComparePosition(position);
+      setComparePosition(position);
     });
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
       comparePair.addEventListener(type, event => {
@@ -395,10 +353,6 @@
       });
     });
   }
-  window.addEventListener("scroll", scheduleCompareScroll, { passive: true });
-  window.addEventListener("resize", scheduleCompareScroll);
-  compareMotion.addEventListener("change", updateCompareHint);
-  updateCompareHint();
 
   const photoViewer = document.querySelector(".photo-viewer");
   if (typeof photoViewer.showModal === "function") {
