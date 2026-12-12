@@ -8,7 +8,7 @@
   <title>Juliana Alves | Conceito em Estética em Santa Fé do Sul</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261212-comparador">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -141,7 +141,7 @@
         <h2 id="results-title">Antes e depois</h2>
       </header>
       <div class="comparison" data-reveal>
-        <div class="compare-pair" id="compare-pair" role="group" aria-label="Fotos do método CriUSculpt">
+        <div class="compare-pair is-overlay" id="compare-pair" role="group" aria-label="Fotos do método CriUSculpt">
           <figure>
             <img src="assets/criusculpt-antes.webp" alt="Abdômen antes do protocolo CriUSculpt" width="570" height="566" loading="lazy" decoding="async">
             <figcaption>Antes</figcaption>
@@ -316,13 +316,18 @@
   const compareDivider = comparison.querySelector(".comparison-divider");
   const compareMotion = matchMedia("(prefers-reduced-motion: no-preference)");
   const manualCompareHint = compareHint.textContent;
-  let manualCompare = false;
+  let manualCompare = null;
   let compareFrame = 0;
 
   function setComparePosition(position) {
-    compareRange.value = position;
+    compareRange.value = Math.round(Math.max(0, Math.min(100, position)));
     comparePair.style.setProperty("--comparison-position", compareRange.value + "%");
     compareRange.setAttribute("aria-valuetext", compareRange.value + "% da foto de antes");
+  }
+
+  function setManualComparePosition(position) {
+    setComparePosition(position);
+    manualCompare = { y: scrollY, position: Number(compareRange.value) };
   }
 
   function syncCompareScroll() {
@@ -330,11 +335,16 @@
     if (!compareMotion.matches) return;
 
     const frame = comparePair.getBoundingClientRect();
-    if (frame.bottom <= 0 || frame.top >= innerHeight) manualCompare = false;
-    if (manualCompare) return;
+    if (frame.bottom <= 0 || frame.top >= innerHeight) manualCompare = null;
+    const scrollDistance = .46 * innerHeight;
+    if (manualCompare) {
+      const delta = (scrollY - manualCompare.y) * 84 / scrollDistance;
+      setComparePosition(manualCompare.position - delta);
+      return;
+    }
 
     const center = frame.top + frame.height / 2;
-    const progress = Math.max(0, Math.min(1, (.81 * innerHeight - center) / (.46 * innerHeight)));
+    const progress = Math.max(0, Math.min(1, (.81 * innerHeight - center) / scrollDistance));
     const easedProgress = progress * progress * (3 - 2 * progress);
     const position = Math.round(92 - 84 * easedProgress);
     if (Number(compareRange.value) !== position) setComparePosition(position);
@@ -355,8 +365,7 @@
 
   compareRange.hidden = compareHint.hidden = compareDivider.hidden = false;
   compareRange.addEventListener("input", () => {
-    manualCompare = true;
-    setComparePosition(compareRange.value);
+    setManualComparePosition(compareRange.value);
   });
   if (matchMedia("(pointer: coarse)").matches) {
     let compareTouch = null;
@@ -375,11 +384,10 @@
         }
         if (horizontal <= 8 || horizontal <= vertical) return;
         compareTouch.dragging = true;
-        manualCompare = true;
       }
       const bounds = comparePair.getBoundingClientRect();
       const position = 100 * (event.clientX - bounds.left) / bounds.width;
-      setComparePosition(Math.round(Math.max(0, Math.min(100, position))));
+      setManualComparePosition(position);
     });
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
       comparePair.addEventListener(type, event => {
